@@ -47,10 +47,7 @@ int	run_coders(t_simulation *sim)
 		return (1);
 	if (created != sim->config.number_of_coders)
 	{
-		pthread_mutex_lock(&sim->scheduler.mutex);
-		sim->stop = 1;
-		pthread_cond_broadcast(&sim->scheduler.condition);
-		pthread_mutex_unlock(&sim->scheduler.mutex);
+		lock_broadcast(sim);
 	}
 	i = 0;
 	while (i < created)

@@ -32,7 +32,6 @@ void	cleanup_simulation(t_simulation *sim)
 	sim->initialized_dongles = 0;
 	sim->scheduler_mutex_initialized = 0;
 	sim->initialized_log_mutexes = 0;
-	sim->initialized_stop_mutexes = 0;
 	sim->initialized_conditions = 0;
 }
 
@@ -44,8 +43,6 @@ void	destroy_mutexes(t_simulation *sim)
 		pthread_mutex_destroy(&sim->scheduler.mutex);
 	if (sim->initialized_log_mutexes > 0)
 		pthread_mutex_destroy(&sim->log_mutex);
-	if (sim->initialized_stop_mutexes > 0)
-		pthread_mutex_destroy(&sim->stop_mutex);
 }
 
 void	init_config(t_config *config, char **argv)

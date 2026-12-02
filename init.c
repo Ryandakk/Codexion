@@ -24,7 +24,6 @@ int	init_simulation(t_simulation *sim, t_config *config)
 	sim->scheduler_mutex_initialized = 0;
 	sim->initialized_conditions = 0;
 	sim->initialized_log_mutexes = 0;
-	sim->initialized_stop_mutexes = 0;
 	if (init_coders(sim) != 0 || init_dongles(sim) != 0
 		|| init_scheduler(sim) != 0 || init_mutexes(sim) != 0)
 	{
@@ -101,8 +100,5 @@ int	init_mutexes(t_simulation *sim)
 	if (pthread_mutex_init(&sim->log_mutex, NULL) != 0)
 		return (1);
 	sim->initialized_log_mutexes++;
-	if (pthread_mutex_init(&sim->stop_mutex, NULL) != 0)
-		return (1);
-	sim->initialized_stop_mutexes++;
 	return (0);
 }

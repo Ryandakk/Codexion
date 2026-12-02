@@ -89,7 +89,6 @@ typedef struct s_simulation
 	int					scheduler_mutex_initialized;
 	int					initialized_conditions;
 	int					initialized_log_mutexes;
-	int					initialized_stop_mutexes;
 }						t_simulation;
 
 int						print_error(int number);
