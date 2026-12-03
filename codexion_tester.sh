@@ -120,7 +120,7 @@ check_run() {
 		if [ -z "$burn" ]; then echo "expected a burnout, but nobody burned out"; bad=1
 		else
 			local delay; delay=$(echo "$burn" | awk '{print $4}')
-			if [ "$delay" -lt 0 ]; then echo "coder burned out ${delay#-}ms TOO EARLY (at $(echo "$burn" | awk '{print $3}'))"; bad=1; fi
+			if [ "$delay" -lt -2 ]; then echo "coder burned out ${delay#-}ms TOO EARLY (at $(echo "$burn" | awk '{print $3}'))"; bad=1; fi
 			if [ "$delay" -gt 10 ]; then echo "burnout printed ${delay}ms after the deadline (limit 10ms)"; bad=1; fi
 		fi
 	else

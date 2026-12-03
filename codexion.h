@@ -54,7 +54,6 @@ typedef struct s_dongle
 	int					id;
 	int					in_use;
 	pthread_mutex_t		mutex;
-	long long			last_release_time;
 	long long			available_at;
 }						t_dongle;
 
@@ -91,6 +90,7 @@ typedef struct s_simulation
 	int					initialized_log_mutexes;
 }						t_simulation;
 
+void					print_compile(t_simulation *sim, int id);
 int						print_error(int number);
 void					destroy_mutexes(t_simulation *sim);
 int						find_burned_out(t_simulation *sim, long long now);

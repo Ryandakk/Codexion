@@ -64,19 +64,18 @@ int	release_dongles(t_simulation *sim, int coder_id)
 	count = sim->config.number_of_coders;
 	left = coder_id - 1;
 	right = coder_id % count;
-	pthread_mutex_unlock(&sim->dongles[left].mutex);
-	if (count > 1)
-		pthread_mutex_unlock(&sim->dongles[right].mutex);
 	now = get_current_time();
 	pthread_mutex_lock(&sim->scheduler.mutex);
-	sim->dongles[left].last_release_time = now;
+	pthread_mutex_lock(&sim->dongles[left].mutex);
 	sim->dongles[left].available_at = now + sim->config.dongle_cooldown;
 	sim->dongles[left].in_use = 0;
+	pthread_mutex_unlock(&sim->dongles[left].mutex);
 	if (count > 1)
 	{
-		sim->dongles[right].last_release_time = now;
+		pthread_mutex_lock(&sim->dongles[right].mutex);
 		sim->dongles[right].available_at = now + sim->config.dongle_cooldown;
 		sim->dongles[right].in_use = 0;
+		pthread_mutex_unlock(&sim->dongles[right].mutex);
 	}
 	pthread_cond_broadcast(&sim->scheduler.condition);
 	pthread_mutex_unlock(&sim->scheduler.mutex);

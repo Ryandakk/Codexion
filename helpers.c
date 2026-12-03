@@ -63,12 +63,15 @@ int	grant_dongles(t_simulation *sim, int coder_id)
 	right = coder_id % count;
 	if (heap_pop(sim, &request, coder_id) != 0)
 		return (0);
-	sim->dongles[left].in_use = 1;
-	if (count > 1)
-		sim->dongles[right].in_use = 1;
 	pthread_mutex_lock(&sim->dongles[left].mutex);
+	sim->dongles[left].in_use = 1;
+	pthread_mutex_unlock(&sim->dongles[left].mutex);
 	if (count > 1)
+	{
 		pthread_mutex_lock(&sim->dongles[right].mutex);
+		sim->dongles[right].in_use = 1;
+		pthread_mutex_unlock(&sim->dongles[right].mutex);
+	}
 	sim->coders[coder_id - 1].last_compile_start = get_current_time();
 	sim->coders[coder_id - 1].state = COMPILING;
 	return (1);

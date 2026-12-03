@@ -72,15 +72,14 @@ int	compile_phase(t_coder *coder)
 		return (1);
 	if (wait_for_turn(sim, coder->id) == 0)
 		return (1);
-	print_status(sim, coder->id, "has taken a dongle");
-	print_status(sim, coder->id, "has taken a dongle");
-	print_status(sim, coder->id, "is compiling");
+	print_compile(sim, coder->id);
 	if (!sleep_interrupt(sim, sim->config.time_to_compile))
 	{
 		release_dongles(sim, coder->id);
 		return (1);
 	}
 	coder->compile_count++;
+	print_status(sim, coder->id, "is debugging");
 	release_dongles(sim, coder->id);
 	pthread_mutex_lock(&sim->scheduler.mutex);
 	coder->state = DEBUGGING;
@@ -93,7 +92,6 @@ void	debug_phase(t_coder *coder)
 	t_simulation	*sim;
 
 	sim = coder->sim;
-	print_status(sim, coder->id, "is debugging");
 	if (!sleep_interrupt(sim, sim->config.time_to_debug))
 		return ;
 	pthread_mutex_lock(&sim->scheduler.mutex);

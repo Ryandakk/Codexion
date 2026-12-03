@@ -56,3 +56,18 @@ void	init_config(t_config *config, char **argv)
 	config->dongle_cooldown = ft_atoi(argv[7]);
 	config->scheduler = argv[8];
 }
+
+void	print_compile(t_simulation *sim, int id)
+{
+	long long	timestamp;
+
+	pthread_mutex_lock(&sim->log_mutex);
+	if (!sim_stopped(sim))
+	{
+		timestamp = get_current_time() - sim->start_time;
+		printf("%lld %d %s", timestamp, id, "has taken a dongle\n");
+		printf("%lld %d %s", timestamp, id, "has taken a dongle\n");
+		printf("%lld %d %s", timestamp, id, "is compiling\n");
+	}
+	pthread_mutex_unlock(&sim->log_mutex);
+}
